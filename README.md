@@ -68,9 +68,12 @@ npm run serve
    - 통화 기호: ETH
 
 2. Hardhat에서 제공하는 테스트 계정을 MetaMask에 import:
-   ```
-   Account #0: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
-   Private Key: 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+   ```bash
+   # 로컬 네트워크 시작 후 콘솔에서 테스트 계정 정보 확인
+   npm run node
+   
+   # 출력된 Account #0 주소와 Private Key를 MetaMask에 import
+   # ⚠️ 주의: 테스트용 계정만 사용하고, 실제 자금을 보내지 마세요!
    ```
 
 ### 프론트엔드 사용

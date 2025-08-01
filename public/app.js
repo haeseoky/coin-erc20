@@ -1,4 +1,5 @@
-const CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3"; // 배포된 컨트랙트 주소
+// 컨트랙트 주소 - 배포 후 업데이트 필요
+const CONTRACT_ADDRESS = "CONTRACT_ADDRESS_PLACEHOLDER"; // TODO: 배포 후 실제 컨트랙트 주소로 변경
 const CONTRACT_ABI = [
     "function name() view returns (string)",
     "function symbol() view returns (string)",

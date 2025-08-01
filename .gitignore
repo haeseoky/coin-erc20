@@ -10,6 +10,15 @@ cache/
 .env
 .env.local
 .env.production
+.env.development
+.secrets
+
+# Security sensitive files
+*.key
+*.pem
+private-keys.txt
+mnemonic.txt
+seed.txt
 
 # IDE files
 .vscode/
@@ -34,3 +43,7 @@ coverage/
 
 # Hardhat files
 typechain/
+
+# Local development
+.openzeppelin/
+deployments/*/.*

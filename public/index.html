@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Coin (MYC) - ERC20 Token</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item label {
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            word-break: break-all;
+            font-family: monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .action-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .action-group h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #cce7ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .connect-wallet {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .wallet-info {
+            background: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .wallet-info h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🪙 My Coin (MYC)</h1>
+            <p>ERC-20 토큰 상호작용 대시보드</p>
+        </div>
+
+        <div class="connect-wallet">
+            <button id="connectWallet" class="btn">MetaMask 연결</button>
+        </div>
+
+        <div id="walletInfo" class="wallet-info hidden">
+            <h3>지갑 연결됨</h3>
+            <p><strong>주소:</strong> <span id="walletAddress"></span></p>
+            <p><strong>잔액:</strong> <span id="ethBalance"></span> ETH</p>
+        </div>
+
+        <div class="card">
+            <h2>📊 토큰 정보</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>컨트랙트 주소:</label>
+                    <span id="contractAddress">연결 필요</span>
+                </div>
+                <div class="info-item">
+                    <label>토큰 이름:</label>
+                    <span id="tokenName">My Coin</span>
+                </div>
+                <div class="info-item">
+                    <label>토큰 심볼:</label>
+                    <span id="tokenSymbol">MYC</span>
+                </div>
+                <div class="info-item">
+                    <label>총 공급량:</label>
+                    <span id="totalSupply">연결 필요</span>
+                </div>
+                <div class="info-item">
+                    <label>내 잔액:</label>
+                    <span id="myBalance">연결 필요</span>
+                </div>
+                <div class="info-item">
+                    <label>소유자:</label>
+                    <span id="owner">연결 필요</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚡ 토큰 작업</h2>
+            <div class="actions">
+                <div class="action-group">
+                    <h3>💸 토큰 전송</h3>
+                    <div class="form-group">
+                        <label>받는 주소:</label>
+                        <input type="text" id="transferTo" placeholder="0x...">
+                    </div>
+                    <div class="form-group">
+                        <label>전송할 양 (MYC):</label>
+                        <input type="number" id="transferAmount" placeholder="100" min="0" step="0.001">
+                    </div>
+                    <button class="btn" onclick="transferTokens()">전송</button>
+                </div>
+
+                <div class="action-group">
+                    <h3>🏭 토큰 발행 (소유자만)</h3>
+                    <div class="form-group">
+                        <label>받는 주소:</label>
+                        <input type="text" id="mintTo" placeholder="0x...">
+                    </div>
+                    <div class="form-group">
+                        <label>발행할 양 (MYC):</label>
+                        <input type="number" id="mintAmount" placeholder="1000" min="0" step="0.001">
+                    </div>
+                    <button class="btn" onclick="mintTokens()">발행</button>
+                </div>
+
+                <div class="action-group">
+                    <h3>🔥 토큰 소각</h3>
+                    <div class="form-group">
+                        <label>소각할 양 (MYC):</label>
+                        <input type="number" id="burnAmount" placeholder="100" min="0" step="0.001">
+                    </div>
+                    <button class="btn" onclick="burnTokens()">소각</button>
+                </div>
+
+                <div class="action-group">
+                    <h3>🔍 잔액 조회</h3>
+                    <div class="form-group">
+                        <label>조회할 주소:</label>
+                        <input type="text" id="balanceAddress" placeholder="0x...">
+                    </div>
+                    <button class="btn" onclick="checkBalance()">조회</button>
+                    <div id="balanceResult" class="status info hidden">
+                        <span id="balanceValue"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="status" class="status hidden"></div>
+    </div>
+
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
